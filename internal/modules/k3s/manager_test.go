@@ -156,7 +156,7 @@ func TestSystemManagerRejectsMalformedClusterDocuments(t *testing.T) {
 		{name: "wrong pod api", nodes: nodesFixture, pods: `{"apiVersion":"v2","kind":"PodList","items":[]}`, wantError: "unexpected k3s pod response"},
 		{name: "wrong pod kind", nodes: nodesFixture, pods: `{"apiVersion":"v1","kind":"NodeList","items":[]}`, wantError: "unexpected k3s pod response"},
 		{name: "unnamed pod", nodes: nodesFixture, pods: `{"apiVersion":"v1","kind":"PodList","items":[{"metadata":{"namespace":"default"},"status":{"phase":"Running"}}]}`, wantError: "k3s pod response contains an unnamed pod or namespace"},
-		{name: "invalid pod phase", nodes: nodesFixture, pods: `{"apiVersion":"v1","kind":"PodList","items":[{"metadata":{"name":"api","namespace":"default"},"status":{"phase":"Evicted"}}]}`, wantError: `k3s pod in namespace "default" has invalid phase "Evicted"`},
+		{name: "invalid pod phase", nodes: nodesFixture, pods: `{"apiVersion":"v1","kind":"PodList","items":[{"metadata":{"name":"api","namespace":"default"},"status":{"phase":"Invalid"}}]}`, wantError: `k3s pod in namespace "default" has invalid phase "Invalid"`},
 	} {
 		t.Run(testCase.name, func(t *testing.T) {
 			responses := [][]byte{[]byte(testCase.nodes)}
